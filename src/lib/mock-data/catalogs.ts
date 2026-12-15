@@ -1,0 +1,13 @@
+import type {Catalog,Track} from "../../types";
+// Entirely fictional artists, recordings and metrics. No simulated numbers are presented as real.
+const seeds=[
+ {name:"The Midnight Archive",description:"Nocturnal alternative · cinematic indie",albums:[["Blue Hour","2018","#627adf"],["After the Signal","2021","#cc775d"],["Soft Collapse","2024","#57b8a4"]],titles:["Blue Hour","Satellite Heart","Neon Weather","The Quiet Floor","Static Bloom","Last Train Home","Paper Moon","Under Glass","After the Signal","Low Frequency","No Witness","Distant Rooms","Silver Lining","Slow Cinema","Parallel Lines","Soft Collapse","Half Light","Ghost Note","Northbound","Night Garden","The Long Way","Empty Station","Field Recording","Daybreak"]},
+ {name:"Solstice Theory",description:"Progressive soul · jazz textures",albums:[["First Light","2017","#d4a752"],["Gravity Well","2020","#8a71c8"],["Open Circuit","2025","#6aa7d0"]],titles:["First Light","Golden Ratio","Morning Traffic","Cobalt","Small Hours","Velvet Current","Brass Lantern","Home Again","Gravity Well","Red Shift","Orbit","Still Life","Lunar Dust","Falling Up","False Horizon","Open Circuit","Voltage","Sundial","Spiral Stair","Everything Moves","Quiet Tide","Westward","Tape Hiss","Return"]},
+ {name:"Velvet Transit",description:"Experimental pop · late-night electronics",albums:[["Terminal One","2019","#dd7196"],["Chromatic","2022","#77bf77"],["No Fixed Address","2026","#df9957"]],titles:["Terminal One","Night Bus","Ticket Stub","Exit Sign","Side Street","Soft Focus","Last Stop","Turnstile","Chromatic","Spectrum","Pixel Rain","Warm Static","Glass City","Frequency","Color Theory","No Fixed Address","Borrowed Time","Crossfade","Wrong Number","Lost & Found","Red Eye","Window Seat","Dial Tone","Arrivals"]}
+];
+const pattern=[[900000,5,83],[700000,3,66],[480000,4,72],[65000,18,94],[120000,12,88],[250000,8,81],[25000,20,97],[9000,2,40]];
+export const demos:Catalog[]=seeds.map((s,i)=>{
+ const id="demo-"+i;const albums=s.albums.map(([title,year,color],j)=>({id:id+"-"+j,title,year:Number(year),color}));
+ const tracks:Track[]=s.titles.map((title,j)=>{const k=j%8;const [base,replay,rating]=pattern[(k+Math.floor(j/8))%8];const listeners=Math.round(base*(1+i*.17+Math.floor(j/8)*.11));return {id:id+"-t"+j,title,artist:s.name,albumId:albums[Math.floor(j/8)].id,duration:k===7?61:175+k*21,number:k+1,listeners,plays:listeners*replay,rating,single:k===0||k===1,saveRate:rating/110,source:"demo"};});
+ return {artist:{id,name:s.name,description:s.description,source:"demo"},albums,tracks,notice:"Fictional demonstration catalog · simulated statistics"};
+});
